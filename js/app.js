@@ -50,6 +50,8 @@
 
   // ---- video embeds (YouTube / Vimeo only) ----
   function embedFor(url) {
+    // self-hosted episodes live on this site under /video/
+    if (typeof url === "string" && /^\/video\/[\w.-]+\.mp4$/.test(url)) return { file: url, vertical: false };
     const u = safeUrl(url); if (!u) return null;
     const x = new URL(u); const h = x.hostname.replace(/^www\.|^m\./, "");
     let id = null;
@@ -76,6 +78,12 @@
     }
     d.classList.toggle("vertical", !!em.vertical);
     $(".ptitle", d).textContent = title || "";
+    if (em.file) {
+      const v = document.createElement("video");
+      v.src = em.file; v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = "metadata";
+      v.setAttribute("controlsList", "nodownload"); v.addEventListener("contextmenu", (e) => e.preventDefault());
+      $(".frame", d).replaceChildren(v); d.showModal(); track(kind, { ref_id: refId }); return;
+    }
     const f = document.createElement("iframe");
     f.src = em.src; f.title = title || "Video player";
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;

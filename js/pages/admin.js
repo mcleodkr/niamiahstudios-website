@@ -122,9 +122,9 @@
     return `<div class="panel" style="margin-bottom:50px"><div class="sectionhead"><h2>${esc(s.title)}.</h2>${s.published ? `<a class="quiet" href="/series?slug=${encodeURIComponent(s.slug)}">View ↗</a>` : chip("draft")}</div>
       <details><summary class="micro" style="cursor:pointer">Series details</summary><form data-series="${s.id}" style="margin-top:16px">${seriesFields(s)}<div><button class="action">Save series</button></div></form></details>
       ${seasons.map((se) => `<h3 style="margin-top:20px">Season ${se.number}</h3>
-        <table><thead><tr><th>#</th><th>Title</th><th>Synopsis</th><th>Video link (YouTube/Vimeo)</th><th>Live</th><th></th></tr></thead><tbody>
+        <table><thead><tr><th>#</th><th>Title</th><th>Synopsis</th><th>Video (YouTube/Vimeo link or /video/file.mp4)</th><th>Live</th><th></th></tr></thead><tbody>
         ${(se.episodes || []).sort((a, b) => a.number - b.number).map((ep) => `<tr data-ep="${ep.id}"><td>${ep.number}</td><td><input name="title" value="${esc(ep.title)}"></td><td><input name="synopsis" value="${esc(ep.synopsis || "")}"></td>
-          <td><input name="video_url" type="url" placeholder="https://" value="${esc(ep.video_url || "")}"></td><td><input type="checkbox" name="published" ${ep.published ? "checked" : ""} aria-label="Published"></td>
+          <td><input name="video_url" type="url" placeholder="https:// or /video/…" value="${esc(ep.video_url || "")}"></td><td><input type="checkbox" name="published" ${ep.published ? "checked" : ""} aria-label="Published"></td>
           <td><button class="action ghost" data-saveep="${ep.id}">Save</button></td></tr>`).join("")}</tbody></table>
         <div style="margin-top:12px"><button class="action ghost" data-addep="${se.id}" data-next="${Math.max(0, ...(se.episodes || []).map((x) => x.number)) + 1}">Add episode</button></div>`).join("")}
       <div><button class="action ghost" data-addseason="${s.id}" data-next="${Math.max(0, ...seasons.map((x) => x.number)) + 1}">Add season</button></div></div>`;
@@ -146,7 +146,7 @@
     let res;
     if (b.dataset.saveep) {
       e.preventDefault(); const tr = b.closest("tr"); const v = tr.querySelector("[name=video_url]").value.trim();
-      if (v && !NM.embedFor(v)) { $("#wstatus").textContent = "Video link must be a YouTube or Vimeo link."; return; }
+      if (v && !NM.embedFor(v)) { $("#wstatus").textContent = "Video must be a YouTube or Vimeo link, or a site file like /video/name.mp4."; return; }
       res = await sb.from("episodes").update({ title: tr.querySelector("[name=title]").value.trim() || "Episode", synopsis: tr.querySelector("[name=synopsis]").value.trim() || null,
         video_url: v || null, published: tr.querySelector("[name=published]").checked }).eq("id", b.dataset.saveep);
       $("#wstatus").textContent = res.error ? res.error.message : "Episode saved."; return;
