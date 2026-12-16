@@ -11,11 +11,12 @@
     <div class="art">${s.cover_url ? `<img alt="${esc(s.title)} artwork" src="${esc(s.cover_url)}">` : ""}</div>`;
   box.removeAttribute("aria-busy");
   const { data: seasons } = await sb.from("seasons").select("id,number,title,episodes(id,number,title,synopsis,video_url,published,release_at)").eq("series_id", s.id).order("number");
+  const thumb = (e) => { const m = /^\/video\/([\w.-]+)\.mp4$/.exec(e.video_url || ""); return m ? `/img/episodes/${m[1]}.jpg` : ""; };
   const out = (seasons || []).map((se, i) => {
     const eps = (se.episodes || []).filter((e) => e.published).sort((a, b) => a.number - b.number);
     const live = eps.filter((e) => e.video_url).length;
     return `<section ${i === 0 ? 'id="episodes"' : ""}><div class="sectionhead"><h2>Season ${String(se.number).padStart(2, "0")}.</h2><span class="micro">${eps.length} episodes · ${live ? `${live} streaming free` : "Playback pending"}</span></div>
-      <div class="episodes">${eps.map((e) => `<article class="ep${e.video_url ? " live" : ""}"><strong>${String(e.number).padStart(2, "0")}</strong><h3>${esc(e.title)}</h3>
+      <div class="episodes">${eps.map((e) => `<article class="ep${e.video_url ? " live" : ""}">${thumb(e) ? `<img class="epthumb" src="${thumb(e)}" alt="${esc(s.title)} episode ${e.number} still" loading="lazy" width="960" height="540">` : ""}<strong>${String(e.number).padStart(2, "0")}</strong><h3>${esc(e.title)}</h3>
       <p class="muted">${e.video_url ? "Free to watch" : "Playback pending"}</p>${e.synopsis ? `<p class="muted" style="margin-top:8px">${esc(e.synopsis)}</p>` : ""}
       ${e.video_url ? `<button data-ep="${e.id}">Play episode ▶</button>` : `<button data-soon="1">Episode details ↗</button>`}</article>`).join("")}</div></section>`;
   }).join("");
@@ -25,7 +26,7 @@
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.soon) return $("#soon").showModal();
     const ep = all.find((x) => x.id === b.dataset.ep);
-    if (ep) openPlayer({ url: ep.video_url, title: `${s.title} · Episode ${ep.number}`, refId: ep.id });
+    if (ep) openPlayer({ url: ep.video_url, poster: thumb(ep), title: `${s.title} · Episode ${ep.number}`, refId: ep.id });
   });
   const bk = s.books;
   $("#basedon").innerHTML = bk && bk.status === "approved"

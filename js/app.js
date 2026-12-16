@@ -66,7 +66,7 @@
     }
     return null;
   }
-  function openPlayer({ url, title, refId, kind = "episode_play" }) {
+  function openPlayer({ url, title, refId, poster, kind = "episode_play" }) {
     const em = embedFor(url);
     if (!em) { const s = safeUrl(url); if (s) window.open(s, "_blank", "noopener"); return; }
     let d = $("#nm-player");
@@ -80,7 +80,7 @@
     $(".ptitle", d).textContent = title || "";
     if (em.file) {
       const v = document.createElement("video");
-      v.src = em.file; v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = "metadata";
+      v.src = em.file; v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = "metadata"; if (poster) v.poster = poster;
       v.setAttribute("controlsList", "nodownload"); v.addEventListener("contextmenu", (e) => e.preventDefault());
       $(".frame", d).replaceChildren(v); d.showModal(); track(kind, { ref_id: refId }); return;
     }
