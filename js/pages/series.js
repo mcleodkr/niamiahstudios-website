@@ -20,7 +20,8 @@
       <p class="muted">${e.video_url ? "Free to watch" : "Playback pending"}</p>${e.synopsis ? `<p class="muted" style="margin-top:8px">${esc(e.synopsis)}</p>` : ""}
       ${e.video_url ? `<button data-ep="${e.id}">Play episode ▶</button>` : `<button data-soon="1">Episode details ↗</button>`}</article>`).join("")}</div></section>`;
   }).join("");
-  $("#seasons").innerHTML = out + `<dialog id="soon"><h3>Coming soon</h3><p>This episode is not streaming yet. Check back soon.</p><form method="dialog"><button class="action">Close</button></form></dialog>`;
+  const yt = s.slug === "courage-forlorn" ? `<p class="muted" style="padding:0 6vw 40px">Also streaming on YouTube: <a class="quiet" href="https://www.youtube.com/@NiaMiahStudios" target="_blank" rel="noopener">@NiaMiahStudios ↗</a></p>` : "";
+  $("#seasons").innerHTML = out + yt + `<dialog id="soon"><h3>Coming soon</h3><p>This episode is not streaming yet. Check back soon.</p><form method="dialog"><button class="action">Close</button></form></dialog>`;
   const all = (seasons || []).flatMap((se) => se.episodes || []);
   $("#seasons").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
