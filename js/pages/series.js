@@ -8,7 +8,7 @@
   box.innerHTML = `<div class="copy"><span class="micro">Nia Miah Originals</span><h1 style="font-size:clamp(60px,9vw,130px)">${esc(s.title).replace(/ /, "<br>")}<span class="dot">.</span></h1>
     ${s.logline ? `<p>${esc(s.logline)}</p>` : ""}<p class="muted">${[s.genre, stage].filter(Boolean).map(esc).join(" · ")}</p>
     <div><a class="action" href="#episodes">Explore episodes ↓</a></div></div>
-    <div class="art">${s.cover_url ? `<img alt="${esc(s.title)} artwork" src="${esc(s.cover_url)}">` : ""}</div>`;
+    <div class="art poster">${s.cover_url ? `<img alt="${esc(s.title)} artwork" src="${esc(s.cover_url)}">` : ""}</div>`;
   box.removeAttribute("aria-busy");
   const { data: seasons } = await sb.from("seasons").select("id,number,title,episodes(id,number,title,synopsis,video_url,published,release_at)").eq("series_id", s.id).order("number");
   const thumb = (e) => { const m = /^\/video\/([\w.-]+)\.mp4$/.exec(e.video_url || ""); return m ? `/img/episodes/${m[1]}.jpg` : ""; };

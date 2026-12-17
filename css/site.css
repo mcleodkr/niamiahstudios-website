@@ -58,3 +58,4 @@ legend{padding:0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercas
 .ep.live{border-color:#a875bd}
 @media(max-width:760px){.row{grid-template-columns:56px 1fr}.row img{width:56px;height:84px}.row .actions{grid-column:1/-1;justify-content:start}.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}table{font-size:13px}}
 .ep .epthumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin:-20px -20px 18px;width:calc(100% + 40px);max-width:none}
+.art.poster:before{content:none}
